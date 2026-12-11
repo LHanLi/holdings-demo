@@ -1989,7 +1989,13 @@
   .tab--page-l1 .tab__item::after,
   .tab--module-l1 .tab__item::after { transition: none; }
 }
-</style><style data-ths-presentation="source">.ap-nav-host{width:100%}</style><style data-navbar-text-action>.navbar [data-navbar-action="method"]{width:auto;min-width:44px;padding:0 12px;white-space:nowrap;font-family:inherit;font-size:14px;font-weight:400;line-height:20px;color:inherit}</style><style data-stock-header-update>
+</style><style data-ths-presentation="source">.ap-nav-host{width:100%}</style><style data-navbar-text-action>
+/* Physical insets and flex layout also work in older Android browsers. */
+.ap-standard-navigation .navbar__content{display:flex;padding:0 12px}
+.ap-standard-navigation .navbar__title{left:50%;right:auto}
+.ap-standard-navigation .navbar__right{margin-left:auto;flex:0 0 auto}
+.ap-standard-navigation [data-navbar-action="method"]{width:auto;min-width:56px;height:44px;margin:0;padding:0;white-space:nowrap;font-family:inherit;font-size:14px;font-weight:400;line-height:20px;color:inherit;flex:0 0 auto}
+</style><style data-stock-header-update>
 .ap-stock-header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:20px 16px 16px}
 .ap-stock-quote{display:flex;gap:0;flex-direction:column;align-items:flex-end;color:var(--color-price-up);font-variant-numeric:tabular-nums}
 .ap-quote-price{font-family:var(--font-family-number);font-size:28px;line-height:32px;font-weight:500}
@@ -3785,7 +3791,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
 .ap-insight-card .ap-headline .conclusion-result,
 .ap-insight-card .ap-headline .ap-conclusion-direction,
 .ap-insight-card .ap-headline .conclusion-recent{color:rgba(0,0,0,0.8);font-weight:400}
-.ap-insight-card .ap-headline strong{font-weight:var(--font-weight-bold)}
+.ap-insight-card .ap-headline strong{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Droid Sans Fallback','Microsoft YaHei',sans-serif;font-weight:700;font-synthesis:weight}
 </style><style data-formal-bottom-sheet>.sheet-overlay {
   position: fixed;
   inset: 0;
@@ -4461,6 +4467,12 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
   .ap-standard-navigation .ap-map-pin-entry{top:0;right:20px}
   .ap-standard-navigation .navbar__right{position:relative}
   .ap-standard-navigation .ap-map-pin-methodology{position:absolute;top:24px;right:-6px;margin:0}
+}
+</style><style data-mobile-browser-compat>
+@media(max-width:839px){
+  html,body{min-width:0;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .ap-showcase,.ap-device-slot,.ap-phone,.ap-phone-screen{width:100%;min-width:0}
+  .ap-phone-screen{height:100vh;height:100dvh}
 }
 </style></head><body><div class="showcase ap-visibility ap-showcase" id="showcase">
 <div class="showcase-label ap-visibility ap-showcase-label">机构持仓<span class="ap-showcase-label-span ap-visibility">移动端交互演示 · V1.0</span><div class="ap-review-toggle ap-review-toggle ap-visibility" id="review-toggle" tabindex="-1"><div class="ap-component-host ap-visibility"><button class="btn btn--sm btn--tertiary" data-ths-fragment-id="button/action" type="button" data-ths-formal-instance="review-toggle" data-ths-capability-id="button/action"><span class="btn__label">埋点地图</span></button></div></div></div>
@@ -6451,6 +6463,54 @@ legacyObserver.observe(legacyRoot, {childList:true,subtree:true,attributes:true,
       $('stock-name').textContent=stock.name;$('stock-code').textContent=`${stock.market}${stock.code}`;
       
       const profiles={
+        '000001':['个人及企业存贷款、支付结算与财富管理等银行服务','银行'],
+        '000002':['房地产开发、物业服务与商业及租赁住房运营','房地产'],
+        '000063':['通信网络设备、服务器及终端产品研发与销售','通信设备'],
+        '000651':['家用和商用空调、生活电器及工业装备研发与制造','家电'],
+        '000661':['生长激素等生物药、疫苗的研发、生产与销售','生物医药'],
+        '000768':['大中型军民用飞机及航空零部件研发、制造与维修','航空制造'],
+        '000858':['五粮液及系列白酒的生产与销售','白酒'],
+        '000876':['饲料生产、生猪养殖及屠宰和肉食品加工','农牧食品'],
+        '000938':['网络设备、服务器及云计算等数字化产品与服务','信息技术'],
+        '000977':['服务器、存储设备等计算基础设施研发、生产与销售','服务器'],
+        '002027':['商务楼宇电梯及影院等场景的广告媒体运营','广告传媒'],
+        '002049':['特种集成电路、智能安全芯片等产品研发与销售','集成电路'],
+        '002230':['智能语音、人工智能技术及教育、办公等应用产品','人工智能'],
+        '002304':['洋河、双沟等品牌白酒的生产与销售','白酒'],
+        '002371':['半导体刻蚀、薄膜沉积等设备及电子元器件研发制造','半导体设备'],
+        '002475':['连接器、线束及消费电子、汽车等领域的精密制造','电子制造'],
+        '002714':['生猪育种、饲料生产、生猪养殖及屠宰加工','生猪养殖'],
+        '002916':['印制电路板、封装基板及电子装联产品研发制造','电子电路'],
+        '002938':['印制电路板研发与制造，产品用于手机、电脑等设备','印制电路板'],
+        '300015':['眼科医院运营，提供屈光、白内障等眼科诊疗服务','眼科医疗'],
+        '300122':['疫苗及其他生物制品的研发、生产与销售','疫苗'],
+        '300124':['工业自动化控制设备、新能源汽车电驱及相关产品','工业自动化'],
+        '300347':['为医药企业提供临床试验及相关研发外包服务','医药研发服务'],
+        '300502':['光通信收发模块的研发、生产与销售','光模块'],
+        '300803':['证券行情分析软件、金融信息服务及证券服务','金融信息服务'],
+        '300896':['注射类医美产品等生物医用材料的研发、生产与销售','医疗美容'],
+        '600009':['上海浦东及虹桥机场运营，提供航空及商业配套服务','机场运营'],
+        '600111':['稀土原料、功能材料及相关应用产品的生产与销售','稀土'],
+        '600309':['聚氨酯、石化及精细化学品等化工材料研发与生产','化工材料'],
+        '601398':['存贷款、支付结算、财富管理等综合银行服务','银行'],
+        '600438':['高纯晶硅、太阳能电池及组件，以及饲料和水产养殖','光伏与农牧'],
+        '600690':['冰箱、洗衣机、空调等家电研发制造及智慧家庭服务','家电'],
+        '600030':['证券经纪、投资银行、资产管理及证券投资服务','证券'],
+        '600741':['汽车内外饰、底盘及电子电器等零部件研发与制造','汽车零部件'],
+        '600760':['军用飞机及航空零部件的研发、制造与维修','航空制造'],
+        '600809':['汾酒、竹叶青酒等酒类产品的生产与销售','白酒'],
+        '600941':['移动通信、家庭宽带及政企数字化等通信信息服务','通信运营'],
+        '601088':['煤炭生产销售、发电及铁路港口航运一体化运营','煤炭与电力'],
+        '000725':['半导体显示面板研发与制造及相关物联网应用','显示面板'],
+        '601668':['房屋建筑、基础设施建设及房地产开发','建筑工程'],
+        '601688':['证券经纪、财富管理、投资银行及资产管理服务','证券'],
+        '300059':['互联网证券、基金销售及金融数据与信息服务','互联网金融服务'],
+        '603019':['高性能计算机、服务器、存储及云计算基础设施','计算基础设施'],
+        '601985':['核电项目投资建设与运营，以及风电、光伏等新能源','核电与新能源'],
+        '600887':['液态奶、奶粉、冷饮等乳制品研发、生产与销售','乳制品'],
+        '300274':['光伏逆变器、储能系统等新能源电力设备研发制造','新能源电力设备'],
+        '603288':['酱油、蚝油、调味酱等调味品研发、生产与销售','调味品'],
+        '601888':['免税商品采购销售及机场、离岛等免税商店运营','免税零售'],
         '688981':['提供集成电路晶圆代工及配套服务，涵盖多种制程工艺，服务于通信、消费电子及汽车电子等领域。','半导体 · 国产芯片 · 集成电路'],
         '600519':['茅台酒及系列酒的生产与销售','白酒 · 大消费'],
         '300750':['动力电池与储能电池研发、生产和销售','动力电池 · 储能 · 新能源汽车'],

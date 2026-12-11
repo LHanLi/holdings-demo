@@ -4,7 +4,7 @@
 
 ## 手机访问
 
-手机访问地址及 `share-qr.png` 编码内容为：<https://lhanli.github.io/holdings-demo/?v=7ac44103c276>。
+手机访问地址及 `share-qr.png` 编码内容为：<https://lhanli.github.io/holdings-demo/?v=24686e730d02>。
 
 ![手机扫码入口](share-qr.png)
 
