@@ -6339,7 +6339,7 @@ legacyObserver.observe(legacyRoot, {childList:true,subtree:true,attributes:true,
     function renderBuySelection() {
       const summary=buyCurrentSummary(state.type);
       const category=state.type===null?'算法推测最新机构持仓':`算法推测最新${buyTypes[state.type].name}`;
-      const result=buySelectionPositionLabel(state.type,summary.selectedValue);
+      const result=buySelectionPositionLabel(null,summary.value);
       $('headline').innerHTML=result.html;
       const dropdown=$('buy-type-filter'),selected=state.type===null?'all':String(state.type);
       const label=state.type===null?'全部':buyTypes[state.type].name;
@@ -6383,7 +6383,7 @@ legacyObserver.observe(legacyRoot, {childList:true,subtree:true,attributes:true,
         $('chart-legend').innerHTML=buyTypes.map((type,index)=>`<span class="ap-buy-legend-button" data-buy-type="${index}"><i class="ap-buy-legend-swatch" aria-hidden="true" style="background:${type.color}"></i>${type.name}</span>`).join('');
         renderBuySelection();
         $('chart-note').textContent='前5柱为最近5期披露，末柱为最新推测；虚线为最多十年可比历史的80%和20%分位水平';
-        $('method-history').textContent='以最新推测日期为截止，采用过去十年内全部可比的半年报、年报模拟披露值，不足十年按实际历史计算，不使用季报或插值补齐。最新推测高于至少80%的历史样本为较高水平，低于至少80%的历史样本为历史最低20%区间；比较须达到0.2个百分点与历史中位数2%中的较大值。柱状图仅展示最近5期披露和最新推测，虚线分别为最多十年全部可比披露数据的80%和20%分位水平，按排序后相邻披露值线性计算，最新推测不计入历史样本，不另加结论中的差值门槛；不足5期按实际期数展示，结论仍使用最多十年的全部可比历史，更早披露不展示柱体；切换机构类型时按该类型自身数据重新计算。历史最高、最低仅指与纳入比较的披露值相比，低位指持仓占比而非股价，加仓机会不表示机构已实际买入。';
+        $('method-history').textContent='以最新推测日期为截止，采用过去十年内全部可比的半年报、年报模拟披露值，不足十年按实际历史计算，不使用季报或插值补齐。最新推测高于至少80%的历史样本为较高水平，低于至少80%的历史样本为历史最低20%区间；比较须达到0.2个百分点与历史中位数2%中的较大值。柱状图仅展示最近5期披露和最新推测，虚线分别为最多十年全部可比披露数据的80%和20%分位水平，按排序后相邻披露值线性计算，最新推测不计入历史样本，不另加结论中的差值门槛；不足5期按实际期数展示，结论仍使用最多十年的全部可比历史，更早披露不展示柱体。切换机构类型时，柱状图和分位参考线随筛选更新，结论始终按全部机构的合计持仓占比计算。历史最高、最低仅指与纳入比较的披露值相比，低位指持仓占比而非股价，加仓机会不表示机构已实际买入。';
       }
       $('type-controls').hidden=true;
       document.querySelector('.ap-daily-layer').hidden=false;
@@ -6537,7 +6537,7 @@ $('stock-workspace').setAttribute('aria-label',`${stock.name}机构持仓分析`
       $('method-baseline').textContent=`${stock.name}以报告期末${reportDate}的${fixed(total(history.at(-1).parts))}%作为模拟${report}基准和曲线首点；从该报告期末的下一交易日至${stock.latestDate}展示完整的日度模型推测。近期按最后${holdSummary.window}个交易日判断；“此前”指近期窗口之前从披露基准开始的完整区间，整体变化比较披露基准与最新推测的首尾净变化。持仓占比统一以流通股为分母，不代表实际持仓。`;
       document.querySelector('#method-dialog .ap-asof-strong').textContent=stock.latestDate.replaceAll('-','.');
       document.querySelector('#method-dialog .ap-asof-span').textContent=report+'基准 '+reportDate.replaceAll('-','.');
-      $('method-history').textContent='以最新推测日期为截止，采用过去十年内全部可比的半年报、年报模拟披露值，不足十年按实际历史计算，不使用季报或插值补齐。最新推测高于至少80%的历史样本为较高水平，低于至少80%的历史样本为历史最低20%区间；比较须达到0.2个百分点与历史中位数2%中的较大值。柱状图仅展示最近5期披露和最新推测，虚线分别为最多十年全部可比披露数据的80%和20%分位水平，按排序后相邻披露值线性计算，最新推测不计入历史样本，不另加结论中的差值门槛；不足5期按实际期数展示，结论仍使用最多十年的全部可比历史，更早披露不展示柱体；切换机构类型时按该类型自身数据重新计算。历史最高、最低仅指与纳入比较的披露值相比，低位指持仓占比而非股价，加仓机会不表示机构已实际买入。';
+      $('method-history').textContent='以最新推测日期为截止，采用过去十年内全部可比的半年报、年报模拟披露值，不足十年按实际历史计算，不使用季报或插值补齐。最新推测高于至少80%的历史样本为较高水平，低于至少80%的历史样本为历史最低20%区间；比较须达到0.2个百分点与历史中位数2%中的较大值。柱状图仅展示最近5期披露和最新推测，虚线分别为最多十年全部可比披露数据的80%和20%分位水平，按排序后相邻披露值线性计算，最新推测不计入历史样本，不另加结论中的差值门槛；不足5期按实际期数展示，结论仍使用最多十年的全部可比历史，更早披露不展示柱体。切换机构类型时，柱状图和分位参考线随筛选更新，结论始终按全部机构的合计持仓占比计算。历史最高、最低仅指与纳入比较的披露值相比，低位指持仓占比而非股价，加仓机会不表示机构已实际买入。';
       document.querySelectorAll('.ap-range-button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.range==='30')));
       switchView(state.view);renderDaily();$('app-scroll').scrollTop=0;
     }
