@@ -6288,7 +6288,7 @@ legacyObserver.observe(legacyRoot, {childList:true,subtree:true,attributes:true,
         if(window.institutionTrend!==chart)return;
         const echarts=chart.getECharts();
         echarts.setOption({
-          grid:{left:36,right:8,top:40,bottom:26,containLabel:false},
+          grid:{left:36,right:8,top:30,bottom:26,containLabel:false},
           yAxis:{axisLabel:{inside:false,align:'right',margin:8}},
           xAxis:{axisLabel:{margin:10,hideOverlap:false}},
           series:[2,0,1].map(type=>({name:buyTypes[type].name,itemStyle:{color:buyTypes[type].color}})),
@@ -6302,10 +6302,10 @@ legacyObserver.observe(legacyRoot, {childList:true,subtree:true,attributes:true,
       }));
       chart.play({option:{
         dvWaterMark:{show:false},
-        legend:{show:true,top:0,left:0,itemWidth:10,itemHeight:10,itemGap:8,icon:'roundRect',textStyle:{fontSize:11},
+        legend:{show:true,top:0,left:0,padding:0,itemWidth:9,itemHeight:10,itemGap:6,icon:'roundRect',textStyle:{fontSize:host.clientWidth<335?10.5:11},
           data:bands.map(band=>({name:band.name,icon:'path://M0,0M12,12M5,5H11A1,1,0,0,1,11,7H5A1,1,0,0,1,5,5Z',itemStyle:{color:band.color}})),formatter:name=>name},
         tooltip:{trigger:'axis',confine:true,formatter:chartTips('%')},
-        grid:{left:0,right:0,top:40,bottom:8,containLabel:true},
+        grid:{left:0,right:0,top:30,bottom:8,containLabel:true},
         xAxis:{type:'category',data:all.map(row=>row.label),axisLabel:{interval:0}},
         yAxis:{type:'value',...axisRange,axisLabel:{formatter:value=>Math.round(Number(value))+'%'}},
         series:[2,0,1].map(type=>({
